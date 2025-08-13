@@ -1,0 +1,17 @@
+version: "3"
+
+services:
+  jekyll-blog-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: hve/jekyll
+    container_name: jekyll-server
+    tty: true
+    stdin_open: true
+    restart: unless-stopped
+    ports:
+      - "4001:4000"
+    volumes:
+      - ./vol:/vol
+    working_dir: /vol
